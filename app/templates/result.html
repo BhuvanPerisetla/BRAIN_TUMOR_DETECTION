@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        /* Global styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: #333;
+        }
+
+        h1 {
+            color: #4A90E2;
+            margin-bottom: 20px;
+            font-size: 36px;
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 30px;
+            font-size: 28px;
+        }
+
+        p {
+            font-size: 18px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        strong {
+            color: #4A90E2;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #4A90E2;
+            font-size: 18px;
+            margin-top: 30px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Container for images and text */
+        .container {
+            width: 80%;
+            max-width: 900px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        /* Responsive design */
+        @media screen and (max-width: 768px) {
+            h1 {
+                font-size: 30px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Prediction Result</h1>
+        <p><strong>Prediction:</strong> {{ result }}</p>
+
+        <h2>Original Image:</h2>
+        <img src="{{ url_for('static', filename='uploads/' + image_path) }}" alt="Uploaded Image"/>
+
+        <h2>Highlighted Tumor Edges:</h2>
+        <img src="{{ url_for('static', filename='uploads/' + highlighted_image_path) }}" alt="Highlighted Tumor Edges Image"/>
+
+        <a href="/">Go Back</a>
+    </div>
+</body>
+</html>
